@@ -1,0 +1,180 @@
+<mxfile host="app.diagrams.net" modified="2026-04-03T00:00:00.000Z" agent="Claude" version="21.0.0">
+  <diagram name="Device Onboarding" id="device-onboarding">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== SWIMLANE CONTAINER ===== -->
+        <mxCell id="swim-container" value="Cisco Device Onboarding — Swimlane" style="shape=pool;startSize=30;horizontal=1;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeParent=0;collapsible=0;marginBottom=0;swimlaneHead=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1580" height="870" as="geometry" />
+        </mxCell>
+
+        <!-- LANES -->
+        <mxCell id="lane-engineer" value="Engineer" style="swimlane;startSize=30;horizontal=0;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="swim-container">
+          <mxGeometry x="0" y="30" width="1580" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-orchestrator" value="Orchestrator Workflow" style="swimlane;startSize=30;horizontal=0;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="swim-container">
+          <mxGeometry x="0" y="130" width="1580" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-discovery" value="Discovery Child WF" style="swimlane;startSize=30;horizontal=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="swim-container">
+          <mxGeometry x="0" y="230" width="1580" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-netbox-wf" value="Register NetBox Child WF" style="swimlane;startSize=30;horizontal=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="swim-container">
+          <mxGeometry x="0" y="330" width="1580" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-snow-wf" value="Register ServiceNow CMDB Child WF" style="swimlane;startSize=30;horizontal=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="swim-container">
+          <mxGeometry x="0" y="430" width="1580" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-verify" value="Verify Child WF" style="swimlane;startSize=30;horizontal=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="swim-container">
+          <mxGeometry x="0" y="530" width="1580" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-iag" value="IAG / Cisco Device" style="swimlane;startSize=30;horizontal=0;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="swim-container">
+          <mxGeometry x="0" y="630" width="1580" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-apis" value="NetBox API / ServiceNow API" style="swimlane;startSize=30;horizontal=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="swim-container">
+          <mxGeometry x="0" y="730" width="1580" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 1: Engineer triggers ===== -->
+        <mxCell id="eng-start" value="Trigger Workflow&#xa;(device list +&#xa;change ticket)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=10;" vertex="1" parent="lane-engineer">
+          <mxGeometry x="50" y="20" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 2: Orchestrator starts loop ===== -->
+        <mxCell id="orch-loop" value="Loop: per device&#xa;(parallel, max 5)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="lane-orchestrator">
+          <mxGeometry x="230" y="20" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 3: Discovery child ===== -->
+        <mxCell id="disc-call" value="childJob:&#xa;Discovery" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane-discovery">
+          <mxGeometry x="410" y="20" width="110" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 4: IAG SSH ===== -->
+        <mxCell id="iag-ssh" value="runService →&#xa;selab-compute-iag&#xa;show version&#xa;show inventory" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="lane-iag">
+          <mxGeometry x="410" y="15" width="130" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 5: Discovery returns facts ===== -->
+        <mxCell id="disc-facts" value="device facts&#xa;(hostname, model,&#xa;serial, OS, IP)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane-discovery">
+          <mxGeometry x="600" y="20" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 5b: unreachable decision ===== -->
+        <mxCell id="disc-unreachable" value="Unreachable?&#xa;Flag + continue" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="lane-orchestrator">
+          <mxGeometry x="600" y="20" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 6: Register NetBox ===== -->
+        <mxCell id="netbox-wf" value="childJob:&#xa;Register NetBox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane-netbox-wf">
+          <mxGeometry x="790" y="20" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 6: NetBox API calls ===== -->
+        <mxCell id="netbox-api" value="POST /api/dcim/devices/&#xa;POST /api/ipam/ip-addresses/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="lane-apis">
+          <mxGeometry x="790" y="20" width="170" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 7: Register ServiceNow ===== -->
+        <mxCell id="snow-wf" value="childJob:&#xa;Register ServiceNow&#xa;CMDB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane-snow-wf">
+          <mxGeometry x="1000" y="20" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 7: ServiceNow API ===== -->
+        <mxCell id="snow-api" value="POST /api/now/table/&#xa;cmdb_ci_netgear" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="lane-apis">
+          <mxGeometry x="1000" y="20" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 8: Verify ===== -->
+        <mxCell id="verify-wf" value="childJob:&#xa;Verify" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="lane-verify">
+          <mxGeometry x="1200" y="20" width="110" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 8: Verify API calls ===== -->
+        <mxCell id="verify-api" value="GET NetBox device&#xa;GET SNOW CI&#xa;ping mgmt IP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="lane-apis">
+          <mxGeometry x="1200" y="20" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 9: Close Out ===== -->
+        <mxCell id="orch-closeout" value="Build batch report&#xa;PATCH change ticket&#xa;CHG0012345" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="lane-orchestrator">
+          <mxGeometry x="1390" y="20" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== STEP 9: Engineer receives report ===== -->
+        <mxCell id="eng-end" value="Batch report&#xa;(per-device status)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=10;" vertex="1" parent="lane-engineer">
+          <mxGeometry x="1390" y="20" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ARROWS ===== -->
+
+        <!-- Engineer → Orchestrator -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="eng-start" target="orch-loop" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Orchestrator loop → Discovery child -->
+        <mxCell id="e2" value="childJob" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="orch-loop" target="disc-call" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Discovery → IAG SSH -->
+        <mxCell id="e3" value="runService" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="disc-call" target="iag-ssh" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- IAG → Discovery facts -->
+        <mxCell id="e4" value="device facts" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="iag-ssh" target="disc-facts" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Discovery facts → Orchestrator unreachable decision -->
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="disc-facts" target="disc-unreachable" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Orchestrator → Register NetBox child -->
+        <mxCell id="e6" value="childJob" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="disc-unreachable" target="netbox-wf" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- NetBox child → NetBox API -->
+        <mxCell id="e7" value="genericAdapterRequest" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="netbox-wf" target="netbox-api" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- NetBox done → Register ServiceNow child -->
+        <mxCell id="e8" value="childJob" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="netbox-wf" target="snow-wf" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ServiceNow child → ServiceNow API -->
+        <mxCell id="e9" value="genericAdapterRequest" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="snow-wf" target="snow-api" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ServiceNow done → Verify child -->
+        <mxCell id="e10" value="childJob" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="snow-wf" target="verify-wf" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Verify → Verify APIs -->
+        <mxCell id="e11" value="genericAdapterRequest&#xa;+ ping" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="verify-wf" target="verify-api" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Verify done → Orchestrator close out -->
+        <mxCell id="e12" value="verify result" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="verify-wf" target="orch-closeout" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Orchestrator close out → Engineer -->
+        <mxCell id="e13" value="batch report" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="orch-closeout" target="eng-end" parent="swim-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== DATA FLOW PAGE ===== -->
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

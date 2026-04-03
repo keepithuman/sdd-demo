@@ -1,0 +1,15 @@
+# Credentials — never commit
+.env
+.auth.json
+
+# Large platform data files — pulled fresh each session
+openapi.json
+tasks.json
+apps.json
+adapters.json
+applications.json
+workflows.json
+task-schemas.json
+
+# OS
+.DS_Store
